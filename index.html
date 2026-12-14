@@ -9,43 +9,42 @@
   <script src="https://unpkg.com/html5-qrcode"></script>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 20px;
-      background: #f4f4f4;
+      padding: 18px;
+      background: #f5f5f5;
       font-family: Arial, sans-serif;
-      color: #222;
+      color: #292929;
     }
 
     .container {
-      width: 100%;
       max-width: 520px;
-      margin: 0 auto;
-      padding: 25px;
+      margin: auto;
+      padding: 20px;
       background: white;
-      border-radius: 18px;
-      box-shadow: 0 5px 25px rgba(0,0,0,.08);
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(0,0,0,.08);
+    }
+
+    .header {
       text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 800;
+      color: #c62828;
     }
 
     h1 {
-      margin: 0;
-      color: #b3262d;
-      font-size: 29px;
-      font-weight: 800;
-    }
-
-    h2 {
-      margin: 8px 0;
       font-size: 21px;
+      margin: 8px 0;
     }
 
     .subtitle {
-      margin: 8px 0 20px;
       color: #777;
       font-size: 13px;
       line-height: 1.5;
@@ -56,64 +55,77 @@
       overflow: hidden;
       border-radius: 12px;
       background: #111;
+      min-height: 250px;
     }
 
-    #reader video {
-      object-fit: cover !important;
-    }
-
-    .status {
-      margin: 14px 0;
+    .camera-status {
+      text-align: center;
+      padding: 12px;
       font-size: 13px;
       color: #666;
-      line-height: 1.5;
     }
 
     .participant {
       display: none;
-      margin-top: 20px;
+      margin-top: 18px;
       padding: 17px;
-      text-align: left;
-      background: #f7f7f7;
-      border-radius: 10px;
+      border-radius: 12px;
+      background: #fff4e9;
+      border: 1px solid #f2c79e;
     }
 
-    .participant h3 {
-      margin-top: 0;
-      color: #b3262d;
+    .participant h2 {
+      font-size: 15px;
+      margin: 0 0 13px;
+      color: #9b3c18;
     }
 
-    .participant p {
-      margin: 10px 0;
+    .data-label {
+      color: #777;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .data-value {
+      font-size: 17px;
+      font-weight: bold;
+      margin-bottom: 13px;
       overflow-wrap: anywhere;
     }
 
-    .pin-area {
+    .pin-section {
       display: none;
-      margin-top: 15px;
-      text-align: left;
+      margin-top: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      font-size: 13px;
+      margin-bottom: 8px;
     }
 
     input {
       width: 100%;
       padding: 14px;
-      margin-top: 8px;
       border: 1px solid #ccc;
-      border-radius: 8px;
-      font-size: 16px;
+      border-radius: 9px;
+      font-size: 18px;
+      letter-spacing: 4px;
+      text-align: center;
     }
 
     button {
       width: 100%;
-      margin-top: 13px;
+      border: none;
+      border-radius: 9px;
       padding: 14px;
-      border: 0;
-      border-radius: 8px;
-      background: #b3262d;
+      background: #c62828;
       color: white;
+      font-size: 14px;
       font-weight: bold;
-      font-size: 15px;
       cursor: pointer;
+      margin-top: 12px;
     }
 
     button:disabled {
@@ -121,229 +133,216 @@
       cursor: not-allowed;
     }
 
-    .next-button {
-      display: none;
-      background: #333;
-    }
-
     .message {
       display: none;
-      padding: 13px;
       margin-top: 15px;
-      border-radius: 8px;
-      font-size: 14px;
+      padding: 13px;
+      border-radius: 9px;
+      font-size: 13px;
       line-height: 1.5;
+      text-align: center;
     }
 
     .success {
       display: block;
-      background: #e5f7e9;
-      color: #17652b;
+      background: #e7f6eb;
+      color: #176b32;
+      border: 1px solid #a8d9b5;
     }
 
     .error {
       display: block;
       background: #fdeaea;
-      color: #a51e27;
-    }
-
-    .warning {
-      display: block;
-      background: #fff4d9;
-      color: #8a5a00;
+      color: #a51e1e;
+      border: 1px solid #f0b5b5;
     }
 
     .info {
       display: block;
-      background: #eaf2ff;
-      color: #174a83;
+      background: #fff6df;
+      color: #795600;
+      border: 1px solid #eed58b;
     }
 
-    .hidden {
-      display: none !important;
+    .result {
+      display: none;
+      margin-top: 16px;
+      padding: 17px;
+      background: #e7f6eb;
+      border-radius: 12px;
+      text-align: center;
+      color: #176b32;
     }
 
-    footer {
-      margin-top: 22px;
-      color: #888;
+    .result h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .result p {
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 5px 0;
+    }
+
+    .footer {
+      text-align: center;
       font-size: 11px;
-      line-height: 1.5;
+      color: #999;
+      margin-top: 20px;
     }
 
     @media (max-width: 480px) {
-      body {
-        padding: 12px;
-      }
-
-      .container {
-        padding: 18px;
-      }
-
-      h1 {
-        font-size: 25px;
-      }
+      body { padding: 10px; }
+      .container { padding: 15px; }
     }
   </style>
 </head>
 
 <body>
-
 <div class="container">
 
-  <h1>BURGER BANGOR</h1>
-  <h2>CHECK-IN PESERTA</h2>
-
-  <div class="subtitle">
-    Lomba Mewarnai Burger Bangor x Museum Benteng Vredeburg
+  <div class="header">
+    <div class="logo">BURGER BANGOR</div>
+    <h1>CHECK-IN PESERTA</h1>
+    <div class="subtitle">
+      Lomba Mewarnai Burger Bangor x Museum Benteng Vredeburg
+    </div>
   </div>
 
   <div id="reader"></div>
 
-  <div class="status" id="scannerStatus">
+  <div class="camera-status" id="cameraStatus">
     Menyiapkan kamera...
   </div>
 
-  <div class="participant" id="participant">
-    <h3>DATA PESERTA</h3>
+  <div class="participant" id="participantCard">
+    <h2>DATA PESERTA DITEMUKAN</h2>
 
-    <p><b>Nama:</b> <span id="participantName"></span></p>
+    <div class="data-label">Nama Peserta</div>
+    <div class="data-value" id="participantName">-</div>
 
-    <p><b>ID Peserta:</b> <span id="participantId"></span></p>
-
-    <p><b>Status Kehadiran:</b>
-      <span id="participantAttendance"></span>
-    </p>
-
-    <p id="checkinTimeRow" class="hidden">
-      <b>Waktu Check-in:</b>
-      <span id="checkinTime"></span>
-    </p>
+    <div class="data-label">ID Peserta</div>
+    <div class="data-value" id="participantId">-</div>
   </div>
 
-  <div class="pin-area" id="pinArea">
-
-    <label for="pin"><b>PIN Panitia</b></label>
+  <div class="pin-section" id="pinSection">
+    <label for="pin">PIN PANITIA</label>
 
     <input
       type="password"
       id="pin"
       placeholder="Masukkan PIN panitia"
-      autocomplete="off"
       inputmode="numeric"
+      autocomplete="off"
     >
 
-    <button
-      id="confirmButton"
-      type="button"
-      onclick="confirmCheckin()"
-    >
+    <button id="confirmButton" onclick="submitCheckin()">
       KONFIRMASI CHECK-IN
     </button>
-
   </div>
 
-  <div class="message" id="message"></div>
+  <div id="message" class="message"></div>
 
-  <button
-    type="button"
-    class="next-button"
-    id="nextButton"
-    onclick="resetScanner()"
-  >
-    SCAN PESERTA BERIKUTNYA
-  </button>
+  <div class="result" id="successResult">
+    <h2>CHECK-IN BERHASIL!</h2>
+    <p id="successName"></p>
+    <p id="successId"></p>
+    <p id="successTime"></p>
+    <p>Kamera akan kembali memindai peserta berikutnya.</p>
+  </div>
 
-  <footer>
+  <div class="footer">
     Sistem Check-in Panitia Burger Bangor
-    <br>
-    Burger Bangor x Museum Benteng Vredeburg
-  </footer>
-
+  </div>
 </div>
 
-
 <script>
-
-  // ==========================================
-  // 1. KONFIGURASI API
-  // ==========================================
-
+  // URL Web App Apps Script.
   const API_URL =
     "https://script.google.com/macros/s/AKfycbxhTi9GaXT_jhLqldywmxNA-jOoku2MlIGvODzMDmBK8fCOQqn7fVh5ZaP_nOLyE4Sv_A/exec";
 
-
-  // ==========================================
-  // 2. VARIABEL SISTEM
-  // ==========================================
-
-  let html5QrCode = null;
+  let scanner = null;
+  let scannerStarted = false;
   let currentToken = "";
-
   let isProcessing = false;
-  let cameraRunning = false;
-  let isSubmitting = false;
+  let restartTimer = null;
 
-  const scannerStatus =
-    document.getElementById("scannerStatus");
+  // Panggilan JSONP untuk komunikasi lintas domain.
+  function callApi(params) {
+    return new Promise(function(resolve, reject) {
+      const callbackName =
+        "bangorCallback_" +
+        Date.now() +
+        "_" +
+        Math.floor(Math.random() * 100000);
 
-  const participantBox =
-    document.getElementById("participant");
+      const script = document.createElement("script");
+      let finished = false;
 
-  const pinArea =
-    document.getElementById("pinArea");
+      const query = new URLSearchParams(params);
+      query.set("callback", callbackName);
 
-  const messageBox =
-    document.getElementById("message");
+      const timeout = setTimeout(function() {
+        finishError(
+          new Error("Server tidak merespons. Periksa URL Web App dan deployment.")
+        );
+      }, 20000);
 
-  const confirmButton =
-    document.getElementById("confirmButton");
+      function cleanup() {
+        clearTimeout(timeout);
+        delete window[callbackName];
 
-  const nextButton =
-    document.getElementById("nextButton");
+        if (script.parentNode) {
+          script.parentNode.removeChild(script);
+        }
+      }
 
+      function finishError(error) {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        reject(error);
+      }
 
-  // ==========================================
-  // 3. TAMPILAN PESAN
-  // ==========================================
+      window[callbackName] = function(data) {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        resolve(data);
+      };
+
+      script.onerror = function() {
+        finishError(
+          new Error("Gagal menghubungi API Google Apps Script.")
+        );
+      };
+
+      script.src = API_URL + "?" + query.toString();
+      document.body.appendChild(script);
+    });
+  }
 
   function showMessage(text, type) {
-    messageBox.className = "message " + type;
-    messageBox.textContent = text;
-    messageBox.style.display = "block";
+    const box = document.getElementById("message");
+    box.className = "message " + type;
+    box.textContent = text;
   }
-
 
   function hideMessage() {
-    messageBox.className = "message";
-    messageBox.textContent = "";
-    messageBox.style.display = "none";
+    const box = document.getElementById("message");
+    box.className = "message";
+    box.textContent = "";
   }
 
-
-  function showNextButton() {
-    nextButton.style.display = "block";
-  }
-
-
-  function hideNextButton() {
-    nextButton.style.display = "none";
-  }
-
-
-  // ==========================================
-  // 4. MENGAMBIL TOKEN DARI QR
-  // ==========================================
-
-  function extractToken(value) {
-    value = String(value || "").trim();
+  function extractToken(qrText) {
+    const value = String(qrText || "").trim();
 
     try {
       const url = new URL(value);
-
       const token = url.searchParams.get("token");
 
-      if (token) return token;
-
+      if (token) return token.trim();
     } catch (error) {
       // QR berisi token langsung.
     }
@@ -351,636 +350,244 @@
     return value;
   }
 
-
-  // ==========================================
-  // 5. API LOOKUP MENGGUNAKAN JSONP
-  // ==========================================
-
-  function apiLookup(token) {
-
-    return new Promise((resolve, reject) => {
-
-      const callbackName =
-        "bangorCallback_" +
-        Date.now() + "_" +
-        Math.floor(Math.random() * 100000);
-
-      const script = document.createElement("script");
-
-      let completed = false;
-
-      const timeout = setTimeout(() => {
-        finish(
-          new Error(
-            "Server tidak merespons. Periksa koneksi internet."
-          )
-        );
-      }, 15000);
-
-
-      function finish(error, data) {
-
-        if (completed) return;
-
-        completed = true;
-
-        clearTimeout(timeout);
-
-        delete window[callbackName];
-
-        if (script.parentNode) {
-          script.parentNode.removeChild(script);
-        }
-
-        if (error) {
-          reject(error);
-        } else {
-          resolve(data);
-        }
-      }
-
-
-      window[callbackName] = function(data) {
-        finish(null, data);
-      };
-
-
-      script.onerror = function() {
-        finish(
-          new Error(
-            "Gagal menghubungi Google Apps Script."
-          )
-        );
-      };
-
-
-      script.src =
-        API_URL +
-        "?api=lookup" +
-        "&token=" + encodeURIComponent(token) +
-        "&callback=" + encodeURIComponent(callbackName);
-
-
-      document.body.appendChild(script);
-
-    });
-
-  }
-
-
-  // ==========================================
-  // 6. MENAMPILKAN DATA PESERTA
-  // ==========================================
-
-  function displayParticipant(data) {
-
-    document.getElementById("participantName")
-      .textContent = data.name || "-";
-
-    document.getElementById("participantId")
-      .textContent = data.id || "-";
-
-    document.getElementById("participantAttendance")
-      .textContent = data.attendance || "-";
-
-    const timeRow =
-      document.getElementById("checkinTimeRow");
-
-    const timeValue =
-      document.getElementById("checkinTime");
-
-    if (data.checkinTime) {
-
-      timeValue.textContent = data.checkinTime;
-      timeRow.classList.remove("hidden");
-
-    } else {
-
-      timeValue.textContent = "-";
-      timeRow.classList.add("hidden");
-
-    }
-
-    participantBox.style.display = "block";
-
-  }
-
-
-  // ==========================================
-  // 7. MEMBUKA KAMERA
-  // ==========================================
-
-  async function startCamera() {
-
-    if (cameraRunning) return;
-
-    try {
-
-      scannerStatus.textContent =
-        "Meminta akses kamera...";
-
-      hideMessage();
-      hideNextButton();
-
-      if (!navigator.mediaDevices ||
-          !navigator.mediaDevices.getUserMedia) {
-
-        throw new Error(
-          "Browser tidak mendukung kamera. Gunakan Chrome melalui HTTPS."
-        );
-
-      }
-
-      if (typeof Html5Qrcode === "undefined") {
-
-        throw new Error(
-          "Library scanner gagal dimuat. Periksa koneksi internet."
-        );
-
-      }
-
-      if (!html5QrCode) {
-        html5QrCode = new Html5Qrcode("reader");
-      }
-
-      await html5QrCode.start(
-
-        { facingMode: "environment" },
-
-        {
-          fps: 10,
-
-          qrbox: function(width, height) {
-
-            const size = Math.floor(
-              Math.min(width, height) * 0.70
-            );
-
-            return {
-              width: Math.min(size, 280),
-              height: Math.min(size, 280)
-            };
-
-          },
-
-          aspectRatio: 1
-
-        },
-
-        onScanSuccess,
-
-        function() {
-          // Mengabaikan hasil scan yang belum valid.
-        }
-
-      );
-
-      cameraRunning = true;
-
-      scannerStatus.textContent =
-        "Kamera aktif. Arahkan QR Code ke kamera.";
-
-    } catch (error) {
-
-      cameraRunning = false;
-
-      scannerStatus.textContent =
-        "Kamera tidak dapat dibuka.";
-
-      showMessage(
-        "Gagal membuka kamera: " + error.message,
-        "error"
-      );
-
-      showNextButton();
-
-    }
-
-  }
-
-
-  // ==========================================
-  // 8. MEMATIKAN KAMERA
-  // ==========================================
-
-  async function stopCamera() {
-
-    if (!html5QrCode || !cameraRunning) return;
-
-    try {
-
-      await html5QrCode.stop();
-
-      cameraRunning = false;
-
-    } catch (error) {
-
-      console.log("Gagal menghentikan kamera:", error);
-
-    }
-
-  }
-
-
-  // ==========================================
-  // 9. PROSES PEMINDAIAN QR
-  // ==========================================
-
-  async function onScanSuccess(decodedText) {
-
-    if (isProcessing) return;
-
-    isProcessing = true;
-
-    currentToken = extractToken(decodedText);
-
-    await stopCamera();
-
-    hideMessage();
-    hideNextButton();
-
-    scannerStatus.textContent =
-      "QR berhasil dipindai. Memeriksa tiket...";
-
-
-    try {
-
-      if (!currentToken) {
-        throw new Error("Token QR kosong.");
-      }
-
-      const data = await apiLookup(currentToken);
-
-      if (!data.success) {
-
-        throw new Error(
-          data.message || "Tiket tidak valid."
-        );
-
-      }
-
-      displayParticipant(data);
-
-
-      // Peserta sudah check-in sebelumnya.
-      if (data.attendance === "HADIR") {
-
-        pinArea.style.display = "none";
-
-        showMessage(
-          "PESERTA SUDAH CHECK-IN. Waktu: " +
-          (data.checkinTime || "-"),
-          "warning"
-        );
-
-        scannerStatus.textContent =
-          "Pemeriksaan peserta selesai.";
-
-        showNextButton();
-
-        return;
-
-      }
-
-
-      // Peserta valid dan belum hadir.
-      pinArea.style.display = "block";
-
-      document.getElementById("pin").value = "";
-
-      scannerStatus.textContent =
-        "Tiket valid. Silakan masukkan PIN panitia.";
-
-      showMessage(
-        "Tiket valid. Silakan konfirmasi check-in.",
-        "success"
-      );
-
-      document.getElementById("pin").focus();
-
-    } catch (error) {
-
-      participantBox.style.display = "none";
-      pinArea.style.display = "none";
-
-      showMessage(error.message, "error");
-
-      scannerStatus.textContent =
-        "QR gagal diproses.";
-
-      // Beri kesempatan membaca pesan sebelum reset.
-      setTimeout(() => {
-
-        if (!currentToken || !pinArea.style.display ||
-            pinArea.style.display === "none") {
-
-          if (isProcessing && !isSubmitting) {
-            resetScanner();
-          }
-
-        }
-
-      }, 3000);
-
-    }
-
-  }
-
-
-  // ==========================================
-  // 10. KONFIRMASI CHECK-IN
-  // ==========================================
-
-  async function confirmCheckin() {
-
-    if (isSubmitting) return;
-
-    if (!currentToken) {
-
-      showMessage(
-        "Belum ada QR Code yang dipindai.",
-        "error"
-      );
-
-      return;
-
-    }
-
-    const pin =
-      document.getElementById("pin").value.trim();
-
-    if (!pin) {
-
-      showMessage(
-        "Masukkan PIN panitia terlebih dahulu.",
-        "error"
-      );
-
-      return;
-
-    }
-
-    isSubmitting = true;
-
-    confirmButton.disabled = true;
-
-    confirmButton.textContent = "MEMPROSES...";
-
-    scannerStatus.textContent =
-      "Mengirim data check-in ke server...";
-
-    showMessage(
-      "Mohon tunggu, sistem sedang memproses check-in.",
-      "info"
-    );
-
-
-    try {
-
-      // Mengirim POST ke Apps Script.
-      // Respons no-cors tidak dapat dibaca langsung.
-
-      await fetch(API_URL, {
-
-        method: "POST",
-
-        mode: "no-cors",
-
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded"
-        },
-
-        body: new URLSearchParams({
-          action: "checkin",
-          token: currentToken,
-          pin: pin
-        })
-
-      });
-
-
-      // Verifikasi hasil melalui lookup.
-      // Check-in dianggap berhasil hanya jika server
-      // mengembalikan status HADIR.
-
-      let verified = null;
-
-      for (let attempt = 0; attempt < 12; attempt++) {
-
-        await new Promise(resolve =>
-          setTimeout(resolve, 1000)
-        );
-
-        const data = await apiLookup(currentToken);
-
-        if (
-          data.success &&
-          data.attendance === "HADIR"
-        ) {
-
-          verified = data;
-          break;
-
-        }
-
-      }
-
-
-      if (!verified) {
-
-        throw new Error(
-          "Check-in belum berhasil diverifikasi. " +
-          "Periksa PIN panitia, koneksi, dan status tiket."
-        );
-
-      }
-
-
-      // CHECK-IN BERHASIL.
-
-      displayParticipant(verified);
-
-      document.getElementById("participantAttendance")
-        .textContent = "HADIR";
-
-      pinArea.style.display = "none";
-
-      document.getElementById("pin").value = "";
-
-      showMessage(
-        "CHECK-IN BERHASIL! " +
-        verified.name +
-        " (" + verified.id + ")",
-        "success"
-      );
-
-      scannerStatus.textContent =
-        "Waktu check-in: " +
-        (verified.checkinTime || "-");
-
-      showNextButton();
-
-
-    } catch (error) {
-
-      showMessage(
-        error.message,
-        "error"
-      );
-
-      scannerStatus.textContent =
-        "Check-in belum terkonfirmasi. Silakan coba kembali.";
-
-    } finally {
-
-      isSubmitting = false;
-
-      confirmButton.disabled = false;
-
-      confirmButton.textContent =
-        "KONFIRMASI CHECK-IN";
-
-    }
-
-  }
-
-
-  // ==========================================
-  // 11. SCAN PESERTA BERIKUTNYA
-  // ==========================================
-
-  async function resetScanner() {
-
-    if (isSubmitting) return;
-
-    await stopCamera();
-
+  function resetParticipant() {
     currentToken = "";
     isProcessing = false;
 
-    participantBox.style.display = "none";
+    document.getElementById("participantCard").style.display = "none";
+    document.getElementById("pinSection").style.display = "none";
+    document.getElementById("successResult").style.display = "none";
 
-    pinArea.style.display = "none";
-
+    document.getElementById("participantName").textContent = "-";
+    document.getElementById("participantId").textContent = "-";
     document.getElementById("pin").value = "";
 
-    document.getElementById("checkinTimeRow")
-      .classList.add("hidden");
-
     hideMessage();
-    hideNextButton();
-
-    scannerStatus.textContent =
-      "Menyiapkan kamera...";
-
-    await startCamera();
-
   }
 
+  function startScanner() {
+    if (scannerStarted) return;
 
-  // ==========================================
-  // 12. JIKA HALAMAN DIBUKA DARI LINK TIKET
-  // ==========================================
+    const status = document.getElementById("cameraStatus");
+    status.textContent = "Meminta izin kamera...";
 
-  async function checkDirectToken() {
+    if (!scanner) {
+      scanner = new Html5Qrcode("reader");
+    }
 
-    const params =
-      new URLSearchParams(window.location.search);
+    scanner.start(
+      { facingMode: "environment" },
+      {
+        fps: 10,
+        qrbox: function(width, height) {
+          const size = Math.floor(
+            Math.min(width, height) * 0.75
+          );
 
-    const token = params.get("token");
+          return { width: size, height: size };
+        },
+        aspectRatio: 1
+      },
+      function(decodedText) {
+        handleScan(decodedText);
+      },
+      function() {}
+    ).then(function() {
+      scannerStarted = true;
+      status.textContent =
+        "Kamera aktif. Arahkan QR tiket ke kamera.";
+    }).catch(function(error) {
+      scannerStarted = false;
 
-    if (!token) return false;
+      status.textContent =
+        "Kamera gagal dibuka. Izinkan akses kamera browser.";
+
+      showMessage(
+        "Gagal membuka kamera: " + error,
+        "error"
+      );
+    });
+  }
+
+  function stopScanner() {
+    if (!scanner || !scannerStarted) {
+      return Promise.resolve();
+    }
+
+    return scanner.stop().then(function() {
+      scannerStarted = false;
+    }).catch(function(error) {
+      console.log(error);
+      scannerStarted = false;
+    });
+  }
+
+  async function handleScan(qrText) {
+    if (isProcessing) return;
+
+    const token = extractToken(qrText);
+
+    if (!token) {
+      showMessage("QR Code kosong atau tidak valid.", "error");
+      return;
+    }
 
     isProcessing = true;
+    currentToken = token;
 
-    currentToken = extractToken(token);
+    document.getElementById("cameraStatus").textContent =
+      "QR ditemukan. Memeriksa tiket...";
 
-    scannerStatus.textContent =
-      "Memeriksa tiket peserta...";
+    await stopScanner();
 
     try {
+      const result = await callApi({
+        action: "lookup",
+        token: token
+      });
 
-      const data = await apiLookup(currentToken);
-
-      if (!data.success) {
-
-        throw new Error(
-          data.message || "Tiket tidak valid."
+      if (!result || !result.success) {
+        showMessage(
+          result && result.message
+            ? result.message
+            : "Tiket tidak ditemukan.",
+          "error"
         );
 
+        currentToken = "";
+        isProcessing = false;
+        restartScannerAfterDelay(2500);
+        return;
       }
 
-      displayParticipant(data);
+      document.getElementById("participantName").textContent =
+        result.name || "-";
 
+      document.getElementById("participantId").textContent =
+        result.participantId || "-";
 
-      if (data.attendance === "HADIR") {
+      document.getElementById("participantCard").style.display = "block";
+      document.getElementById("pinSection").style.display = "block";
 
-        pinArea.style.display = "none";
+      document.getElementById("cameraStatus").textContent =
+        "Tiket valid. Silakan masukkan PIN panitia.";
 
-        showMessage(
-          "Peserta sudah melakukan check-in. Waktu: " +
-          (data.checkinTime || "-"),
-          "warning"
-        );
-
-        scannerStatus.textContent =
-          "Tiket sudah digunakan.";
-
-      } else {
-
-        pinArea.style.display = "block";
-
-        scannerStatus.textContent =
-          "Tiket valid. Masukkan PIN panitia.";
-
-        showMessage(
-          "Tiket valid. Menunggu konfirmasi panitia.",
-          "success"
-        );
-
-      }
-
-      showNextButton();
+      document.getElementById("pin").focus();
+      hideMessage();
 
     } catch (error) {
-
-      participantBox.style.display = "none";
-
-      pinArea.style.display = "none";
-
       showMessage(error.message, "error");
-
-      scannerStatus.textContent =
-        "Tiket tidak dapat dibuka.";
-
-      showNextButton();
-
+      currentToken = "";
+      isProcessing = false;
+      restartScannerAfterDelay(3000);
     }
-
-    return true;
-
   }
 
-
-  // ==========================================
-  // 13. INISIALISASI
-  // ==========================================
-
-  async function initialize() {
-
-    const hasDirectToken =
-      await checkDirectToken();
-
-    if (!hasDirectToken) {
-      await startCamera();
+  async function submitCheckin() {
+    if (!currentToken) {
+      showMessage("Scan QR peserta terlebih dahulu.", "error");
+      return;
     }
 
+    const pin = document.getElementById("pin").value.trim();
+    const button = document.getElementById("confirmButton");
+
+    if (!pin) {
+      showMessage("Masukkan PIN panitia.", "error");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "MEMPROSES...";
+
+    try {
+      const result = await callApi({
+        action: "checkin",
+        token: currentToken,
+        pin: pin
+      });
+
+      button.disabled = false;
+      button.textContent = "KONFIRMASI CHECK-IN";
+
+      if (!result || !result.success) {
+        showMessage(
+          result && result.message
+            ? result.message
+            : "Check-in gagal.",
+          "error"
+        );
+
+        document.getElementById("pin").value = "";
+        document.getElementById("pin").focus();
+        return;
+      }
+
+      document.getElementById("pinSection").style.display = "none";
+      document.getElementById("successResult").style.display = "block";
+
+      document.getElementById("successName").textContent =
+        "Nama: " + (result.name || "-");
+
+      document.getElementById("successId").textContent =
+        "ID Peserta: " + (result.participantId || "-");
+
+      document.getElementById("successTime").textContent =
+        "Waktu: " + (result.checkinTime || "-");
+
+      document.getElementById("cameraStatus").textContent =
+        "Check-in berhasil.";
+
+      document.getElementById("pin").value = "";
+
+      currentToken = "";
+      isProcessing = true;
+
+      restartScannerAfterDelay(3000);
+
+    } catch (error) {
+      button.disabled = false;
+      button.textContent = "KONFIRMASI CHECK-IN";
+
+      showMessage(
+        "Gagal menghubungi server: " + error.message,
+        "error"
+      );
+    }
   }
 
+  function restartScannerAfterDelay(delay) {
+    clearTimeout(restartTimer);
 
-  initialize();
+    restartTimer = setTimeout(function() {
+      resetParticipant();
 
+      document.getElementById("cameraStatus").textContent =
+        "Mengaktifkan kamera kembali...";
+
+      startScanner();
+    }, delay);
+  }
+
+  document.getElementById("pin").addEventListener(
+    "keydown",
+    function(event) {
+      if (event.key === "Enter") {
+        submitCheckin();
+      }
+    }
+  );
+
+  window.addEventListener("load", function() {
+    const params = new URLSearchParams(window.location.search);
+    const initialToken = params.get("token");
+
+    if (initialToken) {
+      handleScan(initialToken);
+    } else {
+      startScanner();
+    }
+  });
 </script>
-
 </body>
 </html>
